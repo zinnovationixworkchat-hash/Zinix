@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zinix AI - Z-innovationix</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.jpg" type="image/jpeg">
+    <link rel="apple-touch-icon" href="icon.jpg">
+</head>
+<body>
+     <!-- SPLASH SCREEN NGETIK -->
+    <div id="splash">
+        <h1>Selamat datang</h1>
+        <p>Di AI Z-innovationix | Zinix</p>
+    </div>
+
+    <div class="sidebar" id="mySidebar">
+        <div style="padding: 30px; font-size: 35px; font-weight: bold; color: #7bff;">Menu</div>
+        
+        <a onclick="riwayat()">Riwayat</a>
+        <a onclick="openSettings()">⚙️ Pengaturan</a>
+        <button onclick="sapa()" style="padding: 15px 25px;" >Tentang aplikasi</button>
+        <button href="#" onclick="toggleMenu()" style="padding: 15px;" >❌ Tutup Menu</button>
+        <button onclick="informationFeedback()" style="background-color: #ff4d4d;">Feedback</button>
+        <button onclick="clearChat()" style="background-color: #ff4d4d; margin-left: 5px;">🗑️ Hapus Percakapan</button>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <header>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <div>Zinix AI | Z-innovationix</div>
+    </header>
+
+    <div id="chat-container"></div>
+    
+    
+    <div id="settings-container" class="settings-page">
+    <h2 style="color: var(--text-color);">⚙️ Pengaturan</h2>
+    <div style="background: var(--ai-bubble); padding: 15px; border-radius: 15px; border: 1px solid #ddd;">
+        <p style="margin-top:0;"><b>Pilih Tema Aplikasi:</b></p>
+        <button onclick="changeTheme('light')" style="background: #eee; color: #000;">☀️ Light</button>
+        <button onclick="changeTheme('dark')" style="background: #222; color: #fff;">🌙 Dark</button>
+        
+        
+    </div>
+    <button onclick="pengaturanLainya()">Lainnya</button>
+    <button onclick="closeSettings()" style="width: 100%; margin-top: 20px;">Kembali ke Chat</button>
+</div>
+
+
+    <div class="input-area">
+        <div class="input-wrapper">
+            <input type="text" id="userInput" placeholder="Ketik pesan..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()">Kirim</button>
+            
+            <!--<button onclick="clearChat()" 
+style="background-color: #ff4d4d; margin-left: 5px;">Hapus</button>-->
+
+        </div>
+    </div>   
+
+<div id="mini-logo">
+    <img src="logo.png">
+</div>
+ 
+ 
+    <script src="otak.js"></script>
+   
+    <script src="function.js"></script>
+    <script src="tampilan.js"></script>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    <!-- Cek dulu apakah dijalankan lewat https atau localhost -->
+if (location.protocol === 'https:' || location.hostname === 'localhost') {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+} else {
+  console.log("Aplikasi jalan lokal, Service Worker dilewati supaya nggak error."); <!-- di bagian ini bisa kamu hapus supaya nggak ada tulisan aneh saat jalankan offline -->
+}
+}
+</script>
+</body>
+</html>
